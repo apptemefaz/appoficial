@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tem&Faz — Você tem os ingredientes. A gente encontra a receita.</title>
+<meta name="description" content="Diga o que você tem em casa e o Tem&Faz encontra receitas que dá para fazer agora, sem precisar comprar nada. Mais de 20 mil receitas, 100% local.">
+<meta name="theme-color" content="#1F4B3F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">TEM<span class="amp">&amp;</span>FAZ</div>
+  <div class="header-actions">
+    <button class="icon-btn" id="btn-back" style="display:none" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<main id="view-home" class="view active">
+  <section class="hero">
+    <h1>Tem&amp;Faz</h1>
+    <p class="tagline">Você tem os ingredientes. A gente encontra a receita.</p>
+  </section>
+
+  <div class="card">
+    <h2>O que você tem em casa?</h2>
+    <p class="hint">Digite os ingredientes um a um. Usamos exatamente o que você informar — nada de suposição.</p>
+    <div class="ingredient-input-row">
+      <input type="text" id="input-ingredient" class="text-input" placeholder="Ex.: arroz, ovo, tomate..." autocomplete="off">
+      <button class="btn btn-add" id="btn-add-ingredient" aria-label="Adicionar ingrediente">+</button>
+    </div>
+    <div class="chip-list" id="ingredient-chips"></div>
+  </div>
+
+  <div class="card">
+    <h2>📷 Enviar foto dos ingredientes</h2>
+    <p class="hint">A foto fica só no seu aparelho. Depois de ver a foto, confirme por escrito o que ela mostra.</p>
+    <input type="file" id="input-photo" accept="image/*" capture="environment" class="visually-hidden">
+    <div id="photo-preview-wrap"></div>
+    <button class="btn btn-ghost" id="btn-choose-photo" type="button">Escolher ou tirar foto</button>
+    <div id="photo-confirm-wrap" style="display:none; margin-top:12px;">
+      <label for="input-photo-desc" style="font-weight:700; font-size:14px;">Confirme os ingredientes que aparecem na foto</label>
+      <div class="ingredient-input-row" style="margin-top:8px;">
+        <input type="text" id="input-photo-desc" class="text-input" placeholder="Ex.: tenho arroz, ovos, tomate e cebola">
+        <button class="btn btn-add" id="btn-add-photo-desc" aria-label="Confirmar">✓</button>
+      </div>
+      <p class="hint" style="margin-top:6px;">O que você escrever aqui é o que vamos usar na busca — a foto sozinha não é usada.</p>
+    </div>
+  </div>
+
+  <button class="btn btn-accent" id="btn-generate" disabled>GERAR MINHA RECEITA</button>
+
+  <div class="eom-banner" style="margin-top:20px;">
+    <h2>💰 Tá no fim do mês?</h2>
+    <p>Veja o que dá para fazer com aqueles ingredientes básicos que ainda estão na cozinha.</p>
+    <button class="btn" id="btn-eom">Ver receitas econômicas</button>
+  </div>
+
+  <div class="section-title">Categorias</div>
+  <div class="cat-scroller" id="home-categories"></div>
+</main>
+
+<!-- ===================== EXPLORAR (categorias + busca) ===================== -->
+<main id="view-explore" class="view">
+  <h2 style="margin: 6px 0 14px;">Explorar receitas</h2>
+  <div class="search-bar">
+    <input type="text" id="input-explore-search" class="text-input" placeholder="Buscar por nome ou ingrediente...">
+  </div>
+  <div class="tag-scroller" id="explore-tags"></div>
+  <div class="result-summary" id="explore-summary"></div>
+  <div id="explore-list"></div>
+  <div style="text-align:center; margin-top:14px;">
+    <button class="btn btn-ghost" id="btn-explore-more" style="display:none;">Mostrar mais receitas</button>
+  </div>
+</main>
+
+<!-- ===================== FAVORITAS / HISTÓRICO ===================== -->
+<main id="view-favorites" class="view">
+  <h2 style="margin: 6px 0 14px;">Suas receitas</h2>
+  <div class="tag-scroller">
+    <button class="tag-pill active" data-favtab="favoritas">❤️ Favoritas</button>
+    <button class="tag-pill" data-favtab="historico">🕓 Recentes</button>
+  </div>
+  <div id="favorites-list"></div>
+</main>
+
+<!-- ===================== RESULTADO DA BUSCA ===================== -->
+<main id="view-results" class="view">
+  <div id="results-loading-inline" style="display:none;"></div>
+  <div id="results-content"></div>
+</main>
+
+<!-- ===================== DETALHE DA RECEITA ===================== -->
+<main id="view-detail" class="view">
+  <div id="detail-content"></div>
+</main>
+
+<!-- ===================== Loading overlay ===================== -->
+<div class="loading-overlay" id="loading-overlay">
+  <svg class="pan-loader" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="48" cy="48" r="40" stroke="#E8A33D" stroke-width="6" stroke-linecap="round" stroke-dasharray="180 220">
+      <animateTransform attributeName="transform" type="rotate" from="0 48 48" to="360 48 48" dur="1.1s" repeatCount="indefinite"/>
+    </circle>
+    <text x="48" y="56" text-anchor="middle" font-size="34">🍳</text>
+  </svg>
+  <p id="loading-message">Analisando seus ingredientes...</p>
+  <p class="sub">Isso leva só alguns segundos</p>
+</div>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===================== Tab bar ===================== -->
+<nav class="tabbar" aria-label="Navegação principal">
+  <button class="tab-btn active" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+    Início
+  </button>
+  <button class="tab-btn" data-tab="explore">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    Explorar
+  </button>
+  <button class="tab-btn" data-tab="favorites">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 000-7.6z"/></svg>
+    Favoritas
+  </button>
+</nav>
+
+<script src="js/normalize.js"></script>
+<script src="js/data.js"></script>
+<script src="js/search.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "total_recipes": 20000,
+  "files": [
+    "recipes-001.json",
+    "recipes-002.json",
+    "recipes-003.json",
+    "recipes-004.json",
+    "recipes-005.json",
+    "recipes-006.json",
+    "recipes-007.json",
+    "recipes-008.json",
+    "recipes-009.json",
+    "recipes-010.json",
+    "recipes-011.json",
+    "recipes-012.json",
+    "recipes-013.json",
+    "recipes-014.json",
+    "recipes-015.json",
+    "recipes-016.json",
+    "recipes-017.json",
+    "recipes-018.json",
+    "recipes-019.json",
+    "recipes-020.json"
+  ],
+  "recipes_per_file": 1000
+}
